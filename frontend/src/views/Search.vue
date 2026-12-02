@@ -184,6 +184,7 @@ import { useRoute, useRouter, type LocationQueryRaw } from "vue-router";
 
 import { statusItems } from "@/maps";
 import { useAuthStore } from "@stores/auth";
+import { useClientStore } from "@stores/clients";
 import { useRequestStore } from "@stores/requests";
 import { useRequestAccess } from "@/composables/useRequestAccess";
 import { Client } from "@router/backend/services/client/types";
@@ -220,6 +221,7 @@ const requestStore = useRequestStore();
 const { canCancel, canEdit } = useRequestAccess();
 
 const authStore = useAuthStore();
+const clientStore = useClientStore();
 const isCommercial = authStore.isCommercial();
 const ownCommercial = authStore.logged?.email ?? "";
 
@@ -246,6 +248,21 @@ const clients = computed(() => {
       uniqueClients.set(r.client.id, r.client);
     }
   });
+
+  const selected = filters.value["client.id"].value;
+  const selectedIds = Array.isArray(selected) ? selected : [];
+  for (const id of selectedIds) {
+    const alreadyPresent = Array.from(uniqueClients.keys()).some(
+      (existingId) => Number(existingId) === Number(id),
+    );
+    if (!alreadyPresent) {
+      const cached = clientStore.clients.find((c) => Number(c.id) === Number(id));
+      if (cached) {
+        uniqueClients.set(cached.id, cached);
+      }
+    }
+  }
+
   return Array.from(uniqueClients.values());
 });
 const brands = computed(() =>
@@ -263,8 +280,19 @@ const materials = computed(() => {
   return Array.from(names);
 });
 
+async function ensureSelectedClientsLoaded() {
+  const selected = filters.value["client.id"].value;
+  const ids = Array.isArray(selected) ? selected : [];
+  await Promise.all(
+    ids
+      .map((id) => Number(id))
+      .filter((id) => !isNaN(id) && id > 0)
+      .map((id) => clientStore.getClient(id)),
+  );
+}
+
 onMounted(async () => {
-  await refreshRequests();
+  await Promise.all([refreshRequests(), ensureSelectedClientsLoaded()]);
 });
 
 const selectedRequestId = ref<number>(0);
