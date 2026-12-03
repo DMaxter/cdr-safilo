@@ -20,7 +20,6 @@
           sortable
           field="material"
           header="Material"
-          :filter-match-mode="materialFilterMatchMode"
         >
           <template #filter="{ filterModel, filterCallback }">
             <P-InputText
@@ -82,7 +81,7 @@
 </template>
 
 <script lang="ts" setup>
-import { FilterMatchMode } from "@primevue/core/api";
+import { FilterMatchMode, FilterService } from "@primevue/core/api";
 import { useConfirm } from "primevue/useconfirm";
 import { useToast } from "primevue/usetoast";
 import { onMounted, ref } from "vue";
@@ -93,6 +92,7 @@ import { useMaterialStore } from "@stores/materials";
 import { ManageMode } from "@/utils";
 
 const TITLE = "Lista de Preços";
+const MATERIAL_NAME_FILTER = "priceMaterialNameContains";
 
 const enabled = defineModel<boolean>();
 const priceStore = usePriceStore();
@@ -100,21 +100,21 @@ const materialStore = useMaterialStore();
 const confirm = useConfirm();
 const toast = useToast();
 
+FilterService.register(MATERIAL_NAME_FILTER, (value: unknown, filter: string | null | undefined) => {
+  if (!filter) return true;
+  const materialId = value as number;
+  const name = materialStore.materials.find((m) => m.id === materialId)?.name ?? "";
+  return name.toLowerCase().includes(filter.toLowerCase());
+});
+
 const selectedPrice = ref<Price>(new Price());
 
 const manageMode = ref<ManageMode>(ManageMode.None);
 
 const filters = ref({
   id: { value: null, matchMode: FilterMatchMode.CONTAINS },
-  material: { value: null, matchMode: FilterMatchMode.CONTAINS },
+  material: { value: null, matchMode: MATERIAL_NAME_FILTER },
 });
-
-const materialFilterMatchMode = (value: unknown, filter: string) => {
-  if (!filter) return true;
-  const materialId = value as number;
-  const name = materialStore.materials.find((m) => m.id === materialId)?.name ?? "";
-  return name.toLowerCase().includes(filter.toLowerCase());
-};
 
 onMounted(async () => {
   await refresh();

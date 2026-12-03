@@ -118,7 +118,7 @@ export const usePriceStore = defineStore("priceStore", () => {
     try {
       const { status, data } = await API.prices.deletePrice(id);
 
-      if (status === 200) {
+      if (status === 200 || status === 204) {
         remove(id);
         return {
           success: true,

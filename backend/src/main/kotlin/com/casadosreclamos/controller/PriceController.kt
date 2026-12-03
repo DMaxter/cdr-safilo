@@ -84,13 +84,13 @@ class PriceController {
     @RolesAllowed(CDR_ROLE, ADMIN_ROLE)
     @Operation(summary = "Delete price for given measurement")
     @APIResponses(
-        APIResponse(responseCode = "200", description = "Successful operation"),
+        APIResponse(responseCode = "204", description = "Price deleted successfully"),
         APIResponse(responseCode = "401", description = "User is not logged in"),
         APIResponse(responseCode = "403", description = "Insufficient privileges")
     )
     fun deletePrice(@PathParam("id") priceId: Long): Uni<Void> {
         return identity.deferredIdentity.onItem().transformToUni { id ->
-            logger.info("User ${id.principal.name} is deleting price with id ${id}")
+            logger.info("User ${id.principal.name} is deleting price with id $priceId")
 
             return@transformToUni priceService.delete(priceId)
         }
