@@ -39,6 +39,7 @@
               fluid
               :min="1"
               :invalid="touched.items && !!errors.items"
+              @input="waybill.items = numberFrom($event)"
               @blur="touch('items')"
             />
             <label for="amount">Número de pacotes</label>
@@ -90,6 +91,7 @@
               :min="0"
               :step="0.01"
               :invalid="touched.totalWeight && !!errors.totalWeight"
+              @input="waybill.totalWeight = numberFrom($event)"
               @blur="touch('totalWeight')"
             />
             <label for="weight">Peso Total (kg)</label>
@@ -165,6 +167,7 @@
               :min="0"
               :step="0.01"
               :invalid="touched.height && !!errors.height"
+              @input="waybill.dimensions.height = numberFrom($event)"
               @blur="touch('height')"
             />
             <label for="height">Altura (m)</label>
@@ -189,6 +192,7 @@
               :min="0"
               :step="0.01"
               :invalid="touched.width && !!errors.width"
+              @input="waybill.dimensions.width = numberFrom($event)"
               @blur="touch('width')"
             />
             <label for="width">Largura (m)</label>
@@ -213,6 +217,7 @@
               :min="0"
               :step="0.01"
               :invalid="touched.length && !!errors.length"
+              @input="waybill.dimensions.length = numberFrom($event)"
               @blur="touch('length')"
             />
             <label for="length">Comprimento (m)</label>
@@ -458,6 +463,13 @@ function prefillDestination() {
 
 function touch(field: string) {
   touched.value[field] = true;
+}
+
+// P-InputNumber only updates v-model on blur; keep validation live while typing.
+function numberFrom(event: { value?: string | number }): number {
+  const value = Number(event.value);
+
+  return Number.isFinite(value) ? value : 0;
 }
 
 const positive = (value: number) => value > 0 || "O valor tem de ser maior que zero";
