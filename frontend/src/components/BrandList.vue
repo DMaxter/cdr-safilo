@@ -30,13 +30,15 @@
         </P-Column>
         <P-Column>
           <template #body="{ data }">
-            <Icon v-tooltip="'Editar imagens'" icon="image" @click="openImageManagement(data)" />
-            <Icon
-              v-tooltip="'Editar marca'"
-              icon="edit"
-              @click="openBrandManagement(data, ManageMode.Edit)"
-            />
-            <Icon v-tooltip="'Eliminar marca'" icon="delete" @click="confirmDeletion(data)" />
+            <RowActions>
+              <RowAction icon="image" label="Editar imagens" @click="openImageManagement(data)" />
+              <RowAction
+                icon="edit"
+                label="Editar marca"
+                @click="openBrandManagement(data, ManageMode.Edit)"
+              />
+              <RowAction icon="delete" label="Eliminar marca" @click="confirmDeletion(data)" />
+            </RowActions>
           </template>
         </P-Column>
       </P-DataTable>

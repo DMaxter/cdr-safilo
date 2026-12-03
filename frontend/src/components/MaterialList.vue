@@ -30,18 +30,20 @@
         </P-Column>
         <P-Column>
           <template #body="{ data }">
-            <Icon
-              v-if="!data.obsolete"
-              v-tooltip="'Marcar como obsoleto'"
-              icon="archive"
-              @click="confirmObsolete(data)"
-            />
-            <Icon
-              v-tooltip="'Editar material'"
-              icon="edit"
-              @click="openMaterialManagement(data, ManageMode.Edit)"
-            />
-            <Icon v-tooltip="'Eliminar material'" icon="delete" @click="confirmDeletion(data)" />
+            <RowActions>
+              <RowAction
+                v-if="!data.obsolete"
+                icon="archive"
+                label="Marcar como obsoleto"
+                @click="confirmObsolete(data)"
+              />
+              <RowAction
+                icon="edit"
+                label="Editar material"
+                @click="openMaterialManagement(data, ManageMode.Edit)"
+              />
+              <RowAction icon="delete" label="Eliminar material" @click="confirmDeletion(data)" />
+            </RowActions>
           </template>
         </P-Column>
       </P-DataTable>

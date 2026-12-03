@@ -80,21 +80,23 @@
             <span class="break-words">{{ data.city }}</span>
           </template>
         </P-Column>
-        <P-Column class="w-[8rem]">
+        <P-Column class="w-[9rem]">
           <template #body="{ data }">
-            <Icon v-tooltip="'Ver cliente'" icon="visibility" @click="openClientInfo(data)" />
-            <Icon
-              v-if="canManage"
-              v-tooltip="'Editar cliente'"
-              icon="edit"
-              @click="editClient(data)"
-            />
-            <Icon
-              v-if="canAnnotate"
-              v-tooltip="'Nota do cliente'"
-              icon="sticky_note_2"
-              @click="showClientNote(data)"
-            />
+            <RowActions>
+              <RowAction icon="visibility" label="Ver cliente" @click="openClientInfo(data)" />
+              <RowAction
+                v-if="canManage"
+                icon="edit"
+                label="Editar cliente"
+                @click="editClient(data)"
+              />
+              <RowAction
+                v-if="canAnnotate"
+                icon="sticky_note_2"
+                label="Nota do cliente"
+                @click="showClientNote(data)"
+              />
+            </RowActions>
           </template>
         </P-Column>
       </P-DataTable>

@@ -33,12 +33,14 @@
         </P-Column>
         <P-Column>
           <template #body="{ data }">
-            <Icon
-              v-tooltip="'Editar grupo de acabamentos'"
-              icon="edit"
-              @click="openFinishingGroupManagement(data, ManageMode.Edit)"
-            />
-            <Icon v-tooltip="'Eliminar grupo'" icon="delete" @click="confirmDeletion(data)" />
+            <RowActions>
+              <RowAction
+                icon="edit"
+                label="Editar grupo de acabamentos"
+                @click="openFinishingGroupManagement(data, ManageMode.Edit)"
+              />
+              <RowAction icon="delete" label="Eliminar grupo" @click="confirmDeletion(data)" />
+            </RowActions>
           </template>
         </P-Column>
       </P-DataTable>

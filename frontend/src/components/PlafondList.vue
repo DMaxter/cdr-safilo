@@ -29,7 +29,9 @@
       <P-Column sortable class="w-2/10 text-right!" field="totalPlafond" header="Plafond" />
       <P-Column style="width: 10%">
         <template #body="{ data }">
-          <Icon v-tooltip="'Alterar Plafond'" icon="euro" @click="openPlafondDetail(data)" />
+          <RowActions>
+            <RowAction icon="euro" label="Alterar Plafond" @click="openPlafondDetail(data)" />
+          </RowActions>
         </template>
       </P-Column>
     </P-DataTable>

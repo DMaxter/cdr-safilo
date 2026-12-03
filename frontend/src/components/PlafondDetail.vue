@@ -7,7 +7,13 @@
       <P-Column sortable field="plafond" header="Plafond" />
       <P-Column v-if="manageSafilo">
         <template #body="{ data }">
-          <Icon icon="edit" @click="openPlafondManagement(data, ManageMode.Edit)" />
+          <RowActions>
+            <RowAction
+              icon="edit"
+              label="Editar plafond"
+              @click="openPlafondManagement(data, ManageMode.Edit)"
+            />
+          </RowActions>
         </template>
       </P-Column>
     </P-DataTable>

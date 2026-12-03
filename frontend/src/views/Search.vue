@@ -146,22 +146,24 @@
             </span>
           </template>
         </P-Column>
-        <P-Column class="w-[10rem]">
+        <P-Column class="w-[12rem]">
           <template #body="{ data }">
-            <Icon v-tooltip="'Ver resumo'" icon="visibility" @click="showSummary(data)" />
-            <Icon v-tooltip="'Ver detalhes'" icon="open_in_new" @click="openDetails(data)" />
-            <Icon
-              v-if="canEdit(data)"
-              v-tooltip="'Editar'"
-              icon="edit"
-              @click="editRequest(data)"
-            />
-            <Icon
-              v-if="canCancel(data)"
-              v-tooltip="'Cancelar'"
-              icon="cancel"
-              @click="confirmCancel(data)"
-            />
+            <RowActions>
+              <RowAction icon="visibility" label="Ver resumo" @click="showSummary(data)" />
+              <RowAction icon="open_in_new" label="Ver detalhes" @click="openDetails(data)" />
+              <RowAction
+                v-if="canEdit(data)"
+                icon="edit"
+                label="Editar"
+                @click="editRequest(data)"
+              />
+              <RowAction
+                v-if="canCancel(data)"
+                icon="cancel"
+                label="Cancelar"
+                @click="confirmCancel(data)"
+              />
+            </RowActions>
           </template>
         </P-Column>
       </P-DataTable>

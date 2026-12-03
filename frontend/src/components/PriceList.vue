@@ -55,12 +55,14 @@
         </P-Column>
         <P-Column>
           <template #body="{ data }">
-            <Icon
-              v-tooltip="'Editar preço'"
-              icon="edit"
-              @click="openPriceManagement(data, ManageMode.Edit)"
-            />
-            <Icon v-tooltip="'Eliminar preço'" icon="delete" @click="confirmDeletion(data)" />
+            <RowActions>
+              <RowAction
+                icon="edit"
+                label="Editar preço"
+                @click="openPriceManagement(data, ManageMode.Edit)"
+              />
+              <RowAction icon="delete" label="Eliminar preço" @click="confirmDeletion(data)" />
+            </RowActions>
           </template>
         </P-Column>
       </P-DataTable>
