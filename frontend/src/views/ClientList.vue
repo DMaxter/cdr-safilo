@@ -16,16 +16,6 @@
         table-style="table-layout: fixed; width: 100%; min-width: 44rem"
       >
         <template #empty>Não existem clientes registados</template>
-        <template #header>
-          <div class="flex justify-end">
-            <P-IconField>
-              <P-InputIcon>
-                <Icon icon="search" />
-              </P-InputIcon>
-              <P-InputText v-model="filters['global'].value" placeholder="Procurar" />
-            </P-IconField>
-          </div>
-        </template>
 
         <P-Column class="w-[7rem]" sortable field="id" header="Código">
           <template #filter="{ filterModel, filterCallback }">
@@ -80,10 +70,15 @@
             <span class="break-words">{{ data.city }}</span>
           </template>
         </P-Column>
-        <P-Column class="w-[9rem]">
+        <P-Column class="w-[10rem]">
           <template #body="{ data }">
             <RowActions>
               <RowAction icon="visibility" label="Ver cliente" @click="openClientInfo(data)" />
+              <RowAction
+                icon="history"
+                label="Histórico do cliente"
+                @click="openClientHistory(data)"
+              />
               <RowAction
                 v-if="canManage"
                 icon="edit"
@@ -247,7 +242,6 @@ async function downloadRequests() {
 }
 
 const filters = ref({
-  global: { value: null as string | null, matchMode: FilterMatchMode.CONTAINS },
   id: { value: null as string | null, matchMode: FilterMatchMode.STARTS_WITH },
   banner: { value: null as string[] | null, matchMode: "bannerIn" },
   name: { value: null as string | null, matchMode: FilterMatchMode.STARTS_WITH },
@@ -321,6 +315,10 @@ function showClientNote(client: Client) {
 
 function openClientInfo(client: Client) {
   router.push({ name: "client", query: { id: client.id } });
+}
+
+function openClientHistory(client: Client) {
+  router.push({ name: "search", query: { client: client.id } });
 }
 
 async function editClient(client: Client) {
