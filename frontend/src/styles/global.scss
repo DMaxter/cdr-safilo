@@ -38,6 +38,14 @@
     height: initial !important;
     overflow: initial !important;
   }
+
+  // Keep each slot (and the request header) on a single page. When it does not
+  // fit in the remaining space, the browser moves it entirely to the next page.
+  .print-slot,
+  .print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
 
 @media screen {

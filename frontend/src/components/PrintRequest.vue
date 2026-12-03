@@ -12,23 +12,25 @@
     >
       PEDIDO FINALIZADO
     </p>
-    <p class="text-center text-xl font-bold">
-      Pedido {{ props.request.id }} -
-      {{ requestTypeLabel }}
-    </p>
-    <p><b>Cliente:</b> {{ props.request.client?.name ?? "Desconhecido" }}</p>
-    <p><b>Morada:</b> {{ props.request.client?.address ?? "—" }}</p>
-    <p>
-      <b>Observações:</b>
-      {{ props.request.observations ? props.request.observations : "Sem observações" }}
-    </p>
-    <p><b>Quantidade:</b> {{ props.request.amount }}</p>
-    <p><b>Data do pedido:</b> {{ props.request.created?.toLocaleString("pt-PT") ?? "—" }}</p>
-    <p>
-      <b>Data da última modificação:</b>
-      {{ props.request.lastUpdate?.toLocaleString("pt-PT") ?? "—" }}
-    </p>
-    <p><b>Marca:</b> {{ props.request.brand?.name ?? "—" }}</p>
+    <div class="print-block">
+      <p class="text-center text-xl font-bold">
+        Pedido {{ props.request.id }} -
+        {{ requestTypeLabel }}
+      </p>
+      <p><b>Cliente:</b> {{ props.request.client?.name ?? "Desconhecido" }}</p>
+      <p><b>Morada:</b> {{ props.request.client?.address ?? "—" }}</p>
+      <p>
+        <b>Observações:</b>
+        {{ props.request.observations ? props.request.observations : "Sem observações" }}
+      </p>
+      <p><b>Quantidade:</b> {{ props.request.amount }}</p>
+      <p><b>Data do pedido:</b> {{ props.request.created?.toLocaleString("pt-PT") ?? "—" }}</p>
+      <p>
+        <b>Data da última modificação:</b>
+        {{ props.request.lastUpdate?.toLocaleString("pt-PT") ?? "—" }}
+      </p>
+      <p><b>Marca:</b> {{ props.request.brand?.name ?? "—" }}</p>
+    </div>
     <PrintSlot v-if="coverSlot" :slot-data="coverSlot" name="Frente" />
     <PrintSlot v-if="backSlot" :slot-data="backSlot" name="Verso" />
     <PrintSlot v-if="topSlot" :slot-data="topSlot" name="Topo" />
