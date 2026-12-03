@@ -140,11 +140,14 @@ class RequestController {
         APIResponse(responseCode = "200", description = "Request edited"),
         APIResponse(responseCode = "401", description = "User is not logged in"),
     )
-    fun editRequest(@PathParam("id") requestId: Long, request: NewRequestDto): Uni<Response> {
+    fun editRequest(@PathParam("id") requestId: Long, request: NewRequestDto): Uni<RequestDto> {
         return identity.deferredIdentity.onItem().transformToUni { id ->
             logger.info("User ${id.principal.name} is editing request with id $requestId")
 
-            return@transformToUni requestService.edit(requestId, id.principal.name, request)
+            return@transformToUni requestService
+                    .edit(requestId, id.principal.name, request)
+                    .onItem()
+                    .transform { RequestDto(it) }
         }
     }
 

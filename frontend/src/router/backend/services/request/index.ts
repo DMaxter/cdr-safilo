@@ -62,7 +62,7 @@ export async function toProduction(id: number): Promise<AxiosResponse<null | Err
 export async function editRequest(
   id: number,
   request: Request,
-): Promise<AxiosResponse<null | Error>> {
+): Promise<AxiosResponse<Request | Error>> {
   return await http.put(`/request/${id}`, toNewRequestDto(request));
 }
 

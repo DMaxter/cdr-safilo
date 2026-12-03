@@ -99,7 +99,8 @@ export const useRequestStore = defineStore("requestStore", () => {
       const { status, data } = await API.requests.editRequest(id, request);
 
       if (status === 200) {
-        _update(id, request as Partial<Request>);
+        // Cache the updated request returned by the backend.
+        _update(id, data as Request);
         return {
           success: true,
           content: null,

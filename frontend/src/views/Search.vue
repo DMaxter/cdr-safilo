@@ -142,7 +142,7 @@
           </template>
           <template #body="{ data }">
             <span>
-              {{ new Date(data.created).toLocaleString("pt-PT") }}
+              {{ data.created ? new Date(data.created).toLocaleString("pt-PT") : "—" }}
             </span>
           </template>
         </P-Column>
