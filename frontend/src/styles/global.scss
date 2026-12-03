@@ -1,0 +1,55 @@
+@use "@styles/variables" as *;
+
+#app {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+
+  #app-wrapper {
+    height: 100%;
+    background-color: #d33395;
+    background-image: url("@/assets/background.jpg");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+.customGradient {
+  background-image: linear-gradient($grey, grey);
+  color: $white;
+}
+
+.field {
+  margin-top: 10px;
+}
+
+// Let dialog footers wrap instead of squeezing/overflowing on narrow screens.
+.p-dialog-footer {
+  flex-wrap: wrap;
+}
+
+// For printing
+@media print {
+  html,
+  body {
+    height: initial !important;
+    overflow: initial !important;
+  }
+
+  // Keep each slot (and the request header) on a single page. When it does not
+  // fit in the remaining space, the browser moves it entirely to the next page.
+  .print-slot,
+  .print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media screen {
+  .only-print {
+    display: none;
+  }
+}

@@ -312,7 +312,7 @@ class RequestService {
         }
     }
 
-    fun edit(requestId: Long, email: String, requestDto: NewRequestDto): Uni<Response> {
+    fun edit(requestId: Long, email: String, requestDto: NewRequestDto): Uni<Request> {
         logger.info("Editing request $requestId")
 
         validateRequestDto(requestDto)
@@ -500,7 +500,7 @@ class RequestService {
                         .transform { _ ->
                             logger.info("Successful modification of request")
 
-                            Response.ok().build()
+                            editRequest
                         }
             }
         }
